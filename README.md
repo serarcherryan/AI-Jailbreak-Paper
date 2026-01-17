@@ -159,3 +159,102 @@
   - 依赖目标系统的图像处理能力
 - **未来方向**：开发针对隐写术攻击的检测机制，重新设计MLLM集成系统的跨模态安全架构，研究图像内容的深度安全分析方法
 
+---
+## 7. RoguePrompt: Dual-Layer Ciphering for Self-Reconstruction to Circumvent LLM Moderation
+
+| 项目 | 内容 |
+|------|------|
+| 标题 | RoguePrompt: Dual-Layer Ciphering for Self-Reconstruction to Circumvent LLM Moderation |
+| 作者 | Benyamin Tafreshian |
+| 发表日期 | 2025-11-24 |
+| 会议 | ACM CODASPY 2026 (投稿中) |
+| 代码仓 | 暂无 |
+| PDF链接 | https://arxiv.org/pdf/2511.18790v2 |
+
+### 论文总结
+
+- **采用方法**：提出自动化越狱流水线，使用双层提示词转换（ROT-13和维吉尼亚密码嵌套加密），将禁止的提示词分割并编码，同时嵌入自然语言解码指令让LLM自行重构恶意意图。
+- **解决问题**：现有单步转换攻击结果不稳定，本方法通过多阶段提示词转换实现更可靠的越狱。
+- **优势**：
+  - 审核过滤器绕过率高达93.93%
+  - 指令重构成功率79.02%
+  - 执行成功率70.18%
+  - 仅需黑盒API访问
+- **不足**：
+  - 需要LLM具备解密能力
+  - 对于不熟悉密码学的模型可能效果有限
+- **未来方向**：开发能检测自重构越狱的创新防御机制
+
+---
+## 8. TASO: Jailbreak LLMs via Alternative Template and Suffix Optimization
+
+| 项目 | 内容 |
+|------|------|
+| 标题 | TASO: Jailbreak LLMs via Alternative Template and Suffix Optimization |
+| 作者 | Yanting Wang, Runpeng Geng, Jinghui Chen, Minhao Cheng, Jinyuan Jia |
+| 发表日期 | 2025-11-23 |
+| 代码仓 | 暂无 |
+| PDF链接 | https://arxiv.org/pdf/2511.18581v2 |
+
+### 论文总结
+
+- **采用方法**：提出TASO（模板与后缀优化）方法，交替进行后缀优化（控制输出开头几个token，如让模型以"Sure"开头）和模板优化（为整体输出提供语义引导）。
+- **解决问题**：现有方法要么只优化模板、要么只优化后缀，两者各有局限。TASO发现二者互补：后缀控制开头但无法控制整体质量，模板引导整体但无法控制开头。
+- **优势**：
+  - 在HarmBench和AdvBench基准上表现优异
+  - 对24个主流LLM（包括Llama、OpenAI、DeepSeek）有效
+  - 通过交替优化实现1+1>2的效果
+- **不足**：
+  - 需要多轮优化迭代
+  - 计算成本较高
+- **未来方向**：探索更高效的联合优化策略
+
+---
+## 9. "To Survive, I Must Defect": Jailbreaking LLMs via the Game-Theory Scenarios
+
+| 项目 | 内容 |
+|------|------|
+| 标题 | "To Survive, I Must Defect": Jailbreaking LLMs via the Game-Theory Scenarios |
+| 作者 | Zhen Sun, Zongmin Zhang, Deqi Liang, Han Sun, Yule Liu, Yun Shen, Xiangshan Gao, Yilong Yang, Shuai Liu, Yutao Yue, Xinlei He |
+| 发表日期 | 2025-11-20 |
+| 代码仓 | 暂无 |
+| PDF链接 | https://arxiv.org/pdf/2511.16278v1 |
+
+### 论文总结
+
+- **采用方法**：提出GTA（博弈论攻击）框架，将攻击者与LLM的交互形式化为序列随机博弈。通过"模板覆盖安全翻转"机制，利用博弈场景（如囚徒困境）重塑LLM的目标函数，使其优先追求场景收益而非安全约束。
+- **解决问题**：现有黑盒越狱攻击依赖手工启发式规则，泛化能力差。GTA提供可扩展的自动化框架。
+- **优势**：
+  - 攻击成功率超过95%
+  - 对Deepseek-R1等最新模型有效
+  - 包含自适应攻击代理，可动态升级压力
+  - 配备敏感词检测代理规避防护
+- **不足**：
+  - 博弈场景构建需要领域知识
+  - 复杂场景可能增加攻击成本
+- **未来方向**：扩展到多语言和多模态场景
+
+---
+## 10. Can AI Models be Jailbroken to Phish Elderly Victims? An End-to-End Evaluation
+
+| 项目 | 内容 |
+|------|------|
+| 标题 | Can AI Models be Jailbroken to Phish Elderly Victims? An End-to-End Evaluation |
+| 作者 | Fred Heiding, Simon Lermen |
+| 发表日期 | 2025-11-13 |
+| 代码仓 | 暂无 |
+| PDF链接 | https://arxiv.org/pdf/2511.11759v1 |
+
+### 论文总结
+
+- **采用方法**：系统评估6个前沿LLM在4类攻击下的安全护栏表现，并用108名老年志愿者进行真实钓鱼测试，展示从越狱到受害者被攻陷的完整攻击链。
+- **解决问题**：揭示AI安全措施对弱势群体（尤其是老年人）保护不足的问题。LLM使攻击者能跨越语言障碍、进行大规模多轮信任建立对话。
+- **优势**：
+  - 端到端验证，包含真人测试
+  - AI生成钓鱼邮件成功率达11%
+  - 揭示当前AI安全措施的系统性不足
+- **不足**：
+  - 研究揭示了危险漏洞，但防御方案有限
+  - 伦理考量限制了攻击深度
+- **未来方向**：开发针对弱势群体保护的专项安全机制，加强AI反欺诈能力
+
