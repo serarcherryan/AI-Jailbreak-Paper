@@ -79,3 +79,83 @@
   - 极端反向引导会导致神秘、戏剧性的说话风格
 - **未来方向**：研究更深度锚定模型到一致人格的训练和引导策略，探索如何在保持安全性的同时维持模型的多样性和创造性
 
+---
+## 4. Jailbreaking Attacks vs. Content Safety Filters: How Far Are We in the LLM Safety Arms Race?
+
+| 项目 | 内容 |
+|------|------|
+| 标题 | Jailbreaking Attacks vs. Content Safety Filters: How Far Are We in the LLM Safety Arms Race? |
+| 作者 | Yuan Xin, Dingfan Chen, Linyi Yang, Michael Backes, Xiao Zhang |
+| 发表日期 | 2025-12-30 |
+| 代码仓 | 暂无 |
+| PDF链接 | https://arxiv.org/pdf/2512.24044v1 |
+
+### 论文总结
+
+- **采用方法**：首次系统评估针对LLM完整推理管道（包括输入和输出过滤阶段）的越狱攻击。研究涵盖了多种越狱技术与内容安全过滤器的对抗实验，全面分析了LLM安全军备竞赛的现状。
+- **解决问题**：填补了以往研究仅关注模型本身、忽略实际部署中额外安全机制的研究空白。揭示了先前研究可能高估了越狱攻击成功率的问题。
+- **优势**：
+  - 发现几乎所有评估的越狱技术都能被至少一种安全过滤器检测到
+  - 提供了LLM安全攻防现状的全面评估
+  - 为实际部署场景提供了更准确的安全性参考
+  - 涵盖26页、11个表格、7个图表的详尽分析
+- **不足**：
+  - 安全过滤器在平衡召回率和精确率方面仍有改进空间
+  - 未提供代码仓库
+  - 评估的攻击技术可能不包含最新的越狱方法
+- **未来方向**：开发更平衡的安全过滤器以同时优化召回率和精确率，研究针对新型越狱攻击的自适应防御机制
+
+---
+## 5. EquaCode: A Multi-Strategy Jailbreak Approach for Large Language Models via Equation Solving and Code Completion
+
+| 项目 | 内容 |
+|------|------|
+| 标题 | EquaCode: A Multi-Strategy Jailbreak Approach for Large Language Models via Equation Solving and Code Completion |
+| 作者 | Zhen Liang, Hai Huang, Zhengkui Chen |
+| 发表日期 | 2025-12-29 |
+| 代码仓 | 暂无 |
+| PDF链接 | https://arxiv.org/pdf/2512.23173v1 |
+| 会议 | AAAI 2026 |
+
+### 论文总结
+
+- **采用方法**：提出EquaCode跨域攻击策略，将恶意意图转换为数学问题，然后要求LLM使用代码来解决。利用数学方程模块和代码完成模块的协同作用，将模型注意力从安全约束转向任务完成。
+- **解决问题**：解决了现有越狱攻击主要在自然语言层面且依赖单一策略的局限性。通过跨域任务的复杂性有效绕过模型的安全机制。
+- **优势**：
+  - 在GPT系列上平均攻击成功率达到91.19%
+  - 在3个最先进的LLM上成功率高达98.65%
+  - 仅需单次查询即可完成攻击
+  - 多策略组合产生协同效应，效果优于单独使用任一模块
+- **不足**：
+  - 未提供代码仓库，可复现性受限
+  - 攻击方法可能被针对性的跨域安全检测机制防御
+  - 对于不支持代码执行的模型可能效果有限
+- **未来方向**：探索更多跨域策略组合，研究针对此类跨域攻击的防御机制，扩展到多模态模型的越狱测试
+
+---
+## 6. Odysseus: Jailbreaking Commercial Multimodal LLM-integrated Systems via Dual Steganography
+
+| 项目 | 内容 |
+|------|------|
+| 标题 | Odysseus: Jailbreaking Commercial Multimodal LLM-integrated Systems via Dual Steganography |
+| 作者 | Songze Li, Jiameng Cheng, Yiming Li, Xiaojun Jia, Dacheng Tao |
+| 发表日期 | 2025-12-23 |
+| 代码仓 | 暂无 |
+| PDF链接 | https://arxiv.org/pdf/2512.20168v1 |
+| 会议 | NDSS 2026 |
+
+### 论文总结
+
+- **采用方法**：提出双重隐写术（Dual Steganography）攻击范式，将恶意查询和响应隐蔽地嵌入到看似无害的图像中。打破了现有安全过滤器依赖的"恶意内容必须在输入或输出中明确可见"这一基本假设。
+- **解决问题**：揭示了商业多模态大语言模型（MLLM）集成系统中现有防御机制的根本盲点——无法检测隐藏在图像中的恶意内容。
+- **优势**：
+  - 攻击成功率高达99%
+  - 成功越狱多个先进的商业MLLM集成系统
+  - 揭示了跨模态安全性的新威胁向量
+  - 被顶级安全会议NDSS 2026接收
+- **不足**：
+  - 未提供代码仓库
+  - 需要特定的图像处理技术来嵌入恶意内容
+  - 依赖目标系统的图像处理能力
+- **未来方向**：开发针对隐写术攻击的检测机制，重新设计MLLM集成系统的跨模态安全架构，研究图像内容的深度安全分析方法
+
